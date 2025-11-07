@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration Form</title>
+
+  <style>
+    /* General Styles */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f8b195, #f67280);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #6c63ff;
+      box-shadow: 0 0 4px rgba(108, 99, 255, 0.3);
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .success {
+      color: green;
+      font-size: 0.9em;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .valid {
+      border-color: green;
+      background-color: #e9ffe9;
+    }
+
+    .invalid {
+      border-color: red;
+      background-color: #ffe9e9;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #6c63ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5848d0;
+    }
+
+    .success-message {
+      display: none;
+      text-align: center;
+      color: green;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Registration Form</h2>
+    <form id="registrationForm" novalidate>
+      <!-- Full Name -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+        <span class="error" id="nameError">Name cannot be empty.</span>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your email">
+        <span class="error" id="emailError">Please enter a valid email address.</span>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="Enter a strong password">
+        <span class="error" id="passwordError">Password must be at least 8 characters and include a number & special character.</span>
+      </div>
+
+      <!-- Phone Number -->
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" placeholder="Enter your phone number">
+        <span class="error" id="phoneError">Phone number must be 10 digits.</span>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div class="success-message" id="successMessage">
+      🎉 Registration Successful!
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const phoneInput = document.getElementById("phone");
+    const successMessage = document.getElementById("successMessage");
+
+    // Validation Functions
+    function validateName() {
+      const error = document.getElementById("nameError");
+      if (nameInput.value.trim() === "") {
+        nameInput.classList.add("invalid");
+        error.style.display = "block";
+        return false;
+      } else {
+        nameInput.classList.remove("invalid");
+        nameInput.classList.add("valid");
+        error.style.display = "none";
+        return true;
+      }
+    }
+
+    function validateEmail() {
+      const error = document.getElementById("emailError");
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailInput.value.match(emailPattern)) {
+        emailInput.classList.add("invalid");
+        error.style.display = "block";
+        return false;
+      } else {
+        emailInput.classList.remove("invalid");
+        emailInput.classList.add("valid");
+        error.style.display = "none";
+        return true;
+      }
+    }
+
+    function validatePassword() {
+      const error = document.getElementById("passwordError");
+      const passwordPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
+      if (!passwordInput.value.match(passwordPattern)) {
+        passwordInput.classList.add("invalid");
+        error.style.display = "block";
+        return false;
+      } else {
+        passwordInput.classList.remove("invalid");
+        passwordInput.classList.add("valid");
+        error.style.display = "none";
+        return true;
+      }
+    }
+
+    function validatePhone() {
+      const error = document.getElementById("phoneError");
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phoneInput.value.match(phonePattern)) {
+        phoneInput.classList.add("invalid");
+        error.style.display = "block";
+        return false;
+      } else {
+        phoneInput.classList.remove("invalid");
+        phoneInput.classList.add("valid");
+        error.style.display = "none";
+        return true;
+      }
+    }
+
+    // Real-time validation
+    nameInput.addEventListener("input", validateName);
+    emailInput.addEventListener("input", validateEmail);
+    passwordInput.addEventListener("input", validatePassword);
+    phoneInput.addEventListener("input", validatePhone);
+
+    // On form submit
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); // Prevent form submission
+
+      const isNameValid = validateName();
+      const isEmailValid = validateEmail();
+      const isPasswordValid = validatePassword();
+      const isPhoneValid = validatePhone();
+
+      if (isNameValid && isEmailValid && isPasswordValid && isPhoneValid) {
+        successMessage.style.display = "block";
+        form.reset();
+        document.querySelectorAll("input").forEach(input => {
+          input.classList.remove("valid");
+        });
+      } else {
+        successMessage.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
